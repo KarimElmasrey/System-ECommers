@@ -1,0 +1,99 @@
+<%- include('partials/header') %>
+
+<div class="container my-5">
+
+    <h2 class="fw-bold mb-4">
+        <i class="bi bi-cart3"></i> عربة التسوق
+    </h2>
+
+    <% if (cart && cart.items && cart.items.length > 0) { %>
+
+        <div class="table-responsive bg-white shadow-sm p-3 rounded-3">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>المنتج</th>
+                        <th>السعر</th>
+                        <th>الكمية</th>
+                        <th>الإجمالي</th>
+                        <th>إجراء</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% cart.items.forEach(item => { %>
+
+                        <tr>
+
+                            <!-- 🟢 حماية من null product -->
+                            <td>
+                                <% if (item.product) { %>
+                                    <img src="<%= item.product.image %>" width="50" class="rounded me-2">
+                                    <%= item.product.name %>
+                                <% } else { %>
+                                    <span class="text-danger">منتج غير متوفر</span>
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <% if (item.product) { %>
+                                    <%= Number(item.product.price).toLocaleString('ar-EG') %> ج.م
+                                <% } else { %>
+                                    -
+                                <% } %>
+                            </td>
+
+                            <td><%= item.quantity %></td>
+
+                            <td>
+                                <% if (item.product) { %>
+                                    <%= (item.product.price * item.quantity).toLocaleString('ar-EG') %> ج.م
+                                <% } else { %>
+                                    -
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <form action="/cart/remove" method="POST" style="display:inline;">
+                                    <input type="hidden" name="productId" value="<%= item.product ? item.product._id : '' %>">
+                                    
+                                    <button type="submit"
+                                        class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('هل تريد حذف المنتج من السلة؟')"
+                                        <%= !item.product ? 'disabled' : '' %>>
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+
+            <div class="text-end mt-4">
+                <button class="btn btn-primary btn-lg px-5">
+                    إتمام الطلب
+                </button>
+            </div>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="text-center py-5">
+            <p class="fs-4 text-muted">عربة التسوق فارغة حالياً.</p>
+            <a href="/" class="btn btn-primary">ابدأ التسوق</a>
+        </div>
+
+    <% } %>
+
+</div>
+
+<%- include('partials/footer') %>

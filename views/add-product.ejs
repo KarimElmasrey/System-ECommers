@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8 card shadow p-4 border-primary">
+
+        <h3 class="text-primary">
+            <i class="bi bi-plus-circle"></i> إضافة منتج جديد
+        </h3>
+
+        <hr>
+
+        <form action="/admin/products" method="POST" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label class="form-label">اسم المنتج</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">صورة المنتج</label>
+                <input type="file" name="image" class="form-control" accept="image/*" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">الفئة</label>
+                <select name="category" class="form-select" required>
+                    <% categories.forEach(cat => { %>
+                        <option value="<%= cat._id %>"><%= cat.name %></option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">السعر</label>
+                    <input type="number" name="price" class="form-control" step="0.01" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">الكمية</label>
+                    <input type="number" name="stock_quantity" class="form-control" required>
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">الوصف</label>
+                <textarea name="description" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success px-5">
+                حفظ المنتج
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>
